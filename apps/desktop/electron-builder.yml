@@ -1,0 +1,8 @@
+appId: com.deepakmanuja.backspace
+productName: Backspace
+# better-sqlite3 v13 ships N-API prebuilds that work across Node and Electron ABIs
+# without node-gyp rebuilding (which @electron/rebuild fails to auto-detect).
+npmRebuild: false
+files:
+  - out/**
+  - package.json
