@@ -27,7 +27,8 @@ export const DEFAULT_NEWTAB_STATE = Object.freeze({
   showClock: true,
   showFocus: true,
   showTasks: true,
-  showQuickLinks: true
+  showQuickLinks: true,
+  showBookmarks: true
 })
 
 let storePath = null
@@ -91,7 +92,7 @@ function validatePartial(raw) {
   const quickLinks = sanitizeQuickLinks(raw.quickLinks)
   if (quickLinks !== null) valid.quickLinks = quickLinks
 
-  for (const key of ['showClock', 'showFocus', 'showTasks', 'showQuickLinks']) {
+  for (const key of ['showClock', 'showFocus', 'showTasks', 'showQuickLinks', 'showBookmarks']) {
     if (typeof raw[key] === 'boolean') {
       valid[key] = raw[key]
     }

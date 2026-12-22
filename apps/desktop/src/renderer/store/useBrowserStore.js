@@ -19,7 +19,8 @@ const DEFAULT_NEWTAB = {
   showClock: true,
   showFocus: true,
   showTasks: true,
-  showQuickLinks: true
+  showQuickLinks: true,
+  showBookmarks: true
 }
 
 const EMPTY_CHAT = Object.freeze({

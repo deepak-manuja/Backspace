@@ -1,4 +1,5 @@
 import { app, BrowserWindow, Menu, ipcMain, nativeTheme } from 'electron'
+import fs from 'node:fs'
 import path from 'node:path'
 import { BRAND } from '../renderer/lib/brand.js'
 import { getTitleBarColors } from '../renderer/lib/themes.js'
@@ -11,6 +12,8 @@ import { loadNewTabState, getNewTabState, updateNewTabState } from './newtab-sto
 import { DownloadManager } from './downloads.js'
 import { AiService } from './ai/service.js'
 import { getKeyStatus, saveApiKey, removeApiKey } from './ai/keys.js'
+import { initCrashHandlers, writeLog } from './logger.js'
+import { loadWindowState, trackWindowState } from './window-state.js'
 import { openDatabase, getDatabase, closeDatabase } from './db/index.js'
 import {
   recordVisit,
@@ -304,13 +307,24 @@ function registerIpcHandlers() {
   })
 }
 
+function getAppIconPath() {
+  const iconPath = path.join(__dirname, '../../build/icon.ico')
+  return fs.existsSync(iconPath) ? iconPath : undefined
+}
+
 function createMainWindow() {
+  const savedWindowState = loadWindowState()
+  const iconPath = getAppIconPath()
+
   mainWindow = new BrowserWindow({
-    width: 1200,
-    height: 800,
+    width: savedWindowState.width,
+    height: savedWindowState.height,
+    ...(savedWindowState.x !== undefined ? { x: savedWindowState.x } : {}),
+    ...(savedWindowState.y !== undefined ? { y: savedWindowState.y } : {}),
     // Keep the window hidden until the first frame is ready so there is no white flash.
     show: false,
     title: BRAND.name,
+    ...(iconPath ? { icon: iconPath } : {}),
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
     ...(process.platform !== 'darwin' ? { titleBarOverlay: getTitleBarOverlayOptions() } : {}),
@@ -318,9 +332,21 @@ function createMainWindow() {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
+      sandbox: true,
+      devTools: !app.isPackaged
     }
   })
+
+  if (app.isPackaged) {
+    mainWindow.webContents.on('devtools-opened', () => {
+      mainWindow.webContents.closeDevTools()
+    })
+  }
+
+  trackWindowState(mainWindow, savedWindowState)
+  if (savedWindowState.isMaximized) {
+    mainWindow.maximize()
+  }
 
   // Prevent the chrome document's empty <title> from overwriting the title managed by main.
   mainWindow.on('page-title-updated', (event) => {
@@ -386,57 +412,80 @@ function createMainWindow() {
   tabManager.createTab()
 }
 
-app.whenReady().then(() => {
-  if (process.platform !== 'darwin') {
-    Menu.setApplicationMenu(null)
-  }
-  loadSettings()
-  loadNewTabState()
-  nativeTheme.on('updated', syncTitleBarOverlay)
-  openDatabase()
-  downloadManager = new DownloadManager({
-    getSettings,
-    onChange: (downloads) => {
-      sendToMainWindow(IPC.DOWNLOADS_CHANGED, downloads)
+initCrashHandlers()
+
+const gotSingleInstanceLock = app.requestSingleInstanceLock()
+if (!gotSingleInstanceLock) {
+  app.quit()
+} else {
+  app.on('second-instance', () => {
+    if (!mainWindow || mainWindow.isDestroyed()) return
+    if (mainWindow.isMinimized()) {
+      mainWindow.restore()
+    }
+    mainWindow.show()
+    mainWindow.focus()
+  })
+
+  app.whenReady().then(() => {
+    // Disable the default Electron menu in production builds; keep it available in dev (Alt).
+    if (app.isPackaged && process.platform !== 'darwin') {
+      Menu.setApplicationMenu(null)
+    }
+    writeLog(
+      'INFO',
+      `Starting ${BRAND.fullName} v${app.getVersion()} (Electron ${process.versions.electron}, ${process.platform}, packaged=${app.isPackaged})`
+    )
+    loadSettings()
+    loadNewTabState()
+    nativeTheme.on('updated', syncTitleBarOverlay)
+    openDatabase()
+    downloadManager = new DownloadManager({
+      getSettings,
+      onChange: (downloads) => {
+        sendToMainWindow(IPC.DOWNLOADS_CHANGED, downloads)
+      }
+    })
+    downloadManager.attach()
+    aiService = new AiService({
+      extractActivePageText: () =>
+        tabManager
+          ? tabManager.extractActivePageText()
+          : Promise.resolve({ ok: false, reason: 'No active tab.' }),
+      getActiveTabId: () => tabManager?.getActiveTab()?.id ?? null,
+      sendChunk: (requestId, tabId, chunk) => {
+        sendToMainWindow(IPC.AI_CHUNK, { requestId, tabId, chunk })
+      },
+      sendDone: (requestId, tabId, meta) => {
+        sendToMainWindow(IPC.AI_DONE, { requestId, tabId, ...meta })
+      },
+      sendError: (requestId, tabId, message) => {
+        sendToMainWindow(IPC.AI_ERROR, { requestId, tabId, message })
+      }
+    })
+    registerIpcHandlers()
+    createMainWindow()
+
+    // macOS keeps apps running after closing all windows; recreate on dock click.
+    app.on('activate', () => {
+      if (BrowserWindow.getAllWindows().length === 0) {
+        createMainWindow()
+      }
+    })
+  })
+
+  app.on('will-quit', () => {
+    aiService?.cancelAll()
+    aiService = null
+    downloadManager?.detach()
+    downloadManager = null
+    closeDatabase()
+  })
+
+  app.on('window-all-closed', () => {
+    // Match OS conventions: quit on Windows/Linux, stay open on macOS.
+    if (process.platform !== 'darwin') {
+      app.quit()
     }
   })
-  downloadManager.attach()
-  aiService = new AiService({
-    extractActivePageText: () =>
-      tabManager ? tabManager.extractActivePageText() : Promise.resolve({ ok: false, reason: 'No active tab.' }),
-    getActiveTabId: () => tabManager?.getActiveTab()?.id ?? null,
-    sendChunk: (requestId, tabId, chunk) => {
-      sendToMainWindow(IPC.AI_CHUNK, { requestId, tabId, chunk })
-    },
-    sendDone: (requestId, tabId, meta) => {
-      sendToMainWindow(IPC.AI_DONE, { requestId, tabId, ...meta })
-    },
-    sendError: (requestId, tabId, message) => {
-      sendToMainWindow(IPC.AI_ERROR, { requestId, tabId, message })
-    }
-  })
-  registerIpcHandlers()
-  createMainWindow()
-
-  // macOS keeps apps running after closing all windows; recreate on dock click.
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createMainWindow()
-    }
-  })
-})
-
-app.on('will-quit', () => {
-  aiService?.cancelAll()
-  aiService = null
-  downloadManager?.detach()
-  downloadManager = null
-  closeDatabase()
-})
-
-app.on('window-all-closed', () => {
-  // Match OS conventions: quit on Windows/Linux, stay open on macOS.
-  if (process.platform !== 'darwin') {
-    app.quit()
-  }
-})
+}

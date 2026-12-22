@@ -32,6 +32,7 @@ export default function NewTabPage() {
   const activeTab = useBrowserStore(selectActiveTab)
   const isIncognito = Boolean(activeTab?.incognito)
   const newTab = useBrowserStore((state) => state.newTab)
+  const bookmarks = useBrowserStore((state) => state.bookmarks)
   const searchEngine = useBrowserStore((state) => state.settings.searchEngine)
   const engineLabel = (SEARCH_ENGINES[searchEngine] ?? SEARCH_ENGINES.duckduckgo).label
 
@@ -267,6 +268,7 @@ export default function NewTabPage() {
                   { key: 'showClock', label: 'Clock & date' },
                   { key: 'showFocus', label: 'Daily focus' },
                   { key: 'showQuickLinks', label: 'Quick links' },
+                  { key: 'showBookmarks', label: 'Bookmarks' },
                   { key: 'showTasks', label: 'Daily tasks' }
                 ].map((item) => (
                   <label
@@ -467,6 +469,47 @@ export default function NewTabPage() {
                       </svg>
                     </button>
                   </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {/* Bookmarks as tiles */}
+          {newTab.showBookmarks && bookmarks.length > 0 ? (
+            <section className="mb-6">
+              <div className="mb-2.5 flex items-center justify-between px-1">
+                <h2 className="text-[11.5px] font-semibold tracking-wide text-ink-secondary">
+                  Bookmarks
+                </h2>
+                <span className="text-[11px] tabular-nums text-ink-muted">
+                  {bookmarks.length}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+                {bookmarks.map((bookmark) => (
+                  <button
+                    key={bookmark.id}
+                    type="button"
+                    onClick={() => window.api.navigate(bookmark.url)}
+                    onMouseDown={(event) => {
+                      if (event.button === 1) event.preventDefault()
+                    }}
+                    onAuxClick={(event) => {
+                      if (event.button === 1) {
+                        event.preventDefault()
+                        window.api.createTab(bookmark.url)
+                      }
+                    }}
+                    title={bookmark.url}
+                    className="glass-panel group flex w-full flex-col items-center gap-2 rounded-2xl px-2 py-3.5 text-center transition-all duration-150 hover:-translate-y-0.5 hover:bg-elevated"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface/80 transition-transform duration-150 group-hover:scale-105">
+                      <QuickLinkIcon key={bookmark.url} url={bookmark.url} title={bookmark.title} />
+                    </span>
+                    <span className="w-full truncate text-[11.5px] font-medium text-ink">
+                      {bookmark.title || getDomain(bookmark.url)}
+                    </span>
+                  </button>
                 ))}
               </div>
             </section>

@@ -1,4 +1,4 @@
-import { WebContentsView, session } from 'electron'
+import { WebContentsView, app, session } from 'electron'
 import { BRAND } from '../renderer/lib/brand.js'
 import {
   DEFAULT_URL,
@@ -245,9 +245,15 @@ export class TabManager {
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
+        devTools: !app.isPackaged,
         ...(incognito ? { session: this.getIncognitoSession() } : {})
       }
     })
+    if (app.isPackaged) {
+      view.webContents.on('devtools-opened', () => {
+        view.webContents.closeDevTools()
+      })
+    }
     view.setBounds(this.viewBounds ?? { x: 0, y: 0, width: 0, height: 0 })
     return view
   }
