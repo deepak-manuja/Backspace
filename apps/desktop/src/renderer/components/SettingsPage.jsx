@@ -364,6 +364,37 @@ export default function SettingsPage() {
                     />
                   </button>
                 </div>
+
+                <div className="flex items-center justify-between gap-4 py-5">
+                  <div>
+                    <div id="settings-auto-updates-label" className="text-[13.5px] font-medium text-ink">
+                      Automatically check for updates
+                    </div>
+                    <p className="mt-0.5 text-xs text-ink-muted">
+                      Current version: <span className="font-medium tabular-nums text-ink-secondary">v{version}</span>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-labelledby="settings-auto-updates-label"
+                    aria-checked={settings.autoCheckUpdates !== false}
+                    onClick={() => updateSettings({ autoCheckUpdates: !(settings.autoCheckUpdates !== false) })}
+                    className={[
+                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
+                      settings.autoCheckUpdates !== false ? 'bg-accent' : 'bg-press'
+                    ].join(' ')}
+                  >
+                    <span
+                      className={[
+                        'inline-block h-3.5 w-3.5 transform rounded-full transition-transform',
+                        settings.autoCheckUpdates !== false
+                          ? 'translate-x-[18px] bg-accent-contrast'
+                          : 'translate-x-0.5 bg-elevated'
+                      ].join(' ')}
+                    />
+                  </button>
+                </div>
               </div>
             </>
           ) : null}

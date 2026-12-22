@@ -13,6 +13,8 @@ export default function App() {
   const setSettings = useBrowserStore((state) => state.setSettings)
   const setNewTab = useBrowserStore((state) => state.setNewTab)
   const setDownloads = useBrowserStore((state) => state.setDownloads)
+  const setUpdateState = useBrowserStore((state) => state.setUpdateState)
+  const updateState = useBrowserStore((state) => state.updateState)
   const toggleDownloadsOpen = useBrowserStore((state) => state.toggleDownloadsOpen)
   const toggleAiSidebar = useBrowserStore((state) => state.toggleAiSidebar)
   const appendChatChunk = useBrowserStore((state) => state.appendChatChunk)
@@ -42,6 +44,9 @@ export default function App() {
     })
     const unsubscribeDownloads = window.api.onDownloadsChanged((downloads) => {
       setDownloads(downloads)
+    })
+    const unsubscribeUpdateState = window.api.onUpdateState((nextState) => {
+      if (nextState) setUpdateState(nextState)
     })
     const unsubscribeToggleDownloads = window.api.onToggleDownloadsPanel(() => {
       toggleDownloadsOpen()
@@ -75,6 +80,9 @@ export default function App() {
     window.api.downloadsList().then((downloads) => {
       if (active && Array.isArray(downloads)) setDownloads(downloads)
     })
+    window.api.updateGetState().then((nextState) => {
+      if (active && nextState) setUpdateState(nextState)
+    })
 
     return () => {
       active = false
@@ -83,6 +91,7 @@ export default function App() {
       unsubscribeSettings()
       unsubscribeNewTab()
       unsubscribeDownloads()
+      unsubscribeUpdateState()
       unsubscribeToggleDownloads()
       unsubscribeToggleAi()
       unsubscribeAiChunk()
@@ -95,6 +104,7 @@ export default function App() {
     setSettings,
     setNewTab,
     setDownloads,
+    setUpdateState,
     toggleDownloadsOpen,
     toggleAiSidebar,
     appendChatChunk,
@@ -131,6 +141,23 @@ export default function App() {
       <TabStrip />
       <Toolbar />
       <BookmarksBar />
+      {updateState.status === 'ready' ? (
+        <div
+          role="status"
+          className="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-accent-soft px-3 py-1.5 text-[12px] text-ink"
+        >
+          <span className="truncate font-medium">
+            Update ready{updateState.version ? ` (v${updateState.version})` : ''} — restart to install.
+          </span>
+          <button
+            type="button"
+            onClick={() => window.api.updateInstall()}
+            className="shrink-0 rounded-md bg-accent px-2.5 py-1 text-[11.5px] font-medium text-accent-contrast transition-opacity hover:opacity-90"
+          >
+            Restart to install
+          </button>
+        </div>
+      ) : null}
       <div className="flex min-h-0 flex-1">
         <PageArea />
         {isDownloadsOpen ? <DownloadsPanel /> : null}

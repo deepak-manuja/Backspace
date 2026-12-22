@@ -15,7 +15,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   theme: 'system',
   palette: DEFAULT_PALETTE,
   accent: DEFAULT_ACCENT,
-  askBeforeDownload: false
+  askBeforeDownload: false,
+  autoCheckUpdates: true
 })
 
 let settingsPath = null
@@ -56,6 +57,10 @@ function validatePartialSettings(raw) {
 
   if (typeof raw.askBeforeDownload === 'boolean') {
     valid.askBeforeDownload = raw.askBeforeDownload
+  }
+
+  if (typeof raw.autoCheckUpdates === 'boolean') {
+    valid.autoCheckUpdates = raw.autoCheckUpdates
   }
 
   return valid

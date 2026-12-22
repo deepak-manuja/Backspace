@@ -14,6 +14,13 @@ import { AiService } from './ai/service.js'
 import { getKeyStatus, saveApiKey, removeApiKey } from './ai/keys.js'
 import { initCrashHandlers, writeLog } from './logger.js'
 import { loadWindowState, trackWindowState } from './window-state.js'
+import {
+  initUpdater,
+  checkForUpdates,
+  quitAndInstall,
+  getUpdateState,
+  disposeUpdater
+} from './updater.js'
 import { openDatabase, getDatabase, closeDatabase } from './db/index.js'
 import {
   recordVisit,
@@ -305,6 +312,21 @@ function registerIpcHandlers() {
     sendToMainWindow(IPC.NEWTAB_CHANGED, updated)
     return updated
   })
+
+  ipcMain.handle(IPC.UPDATE_GET_STATE, (event) => {
+    if (!isFromMainWindow(event)) return null
+    return getUpdateState()
+  })
+
+  ipcMain.handle(IPC.UPDATE_CHECK, (event) => {
+    if (!isFromMainWindow(event)) return getUpdateState()
+    return checkForUpdates({ manual: true })
+  })
+
+  ipcMain.handle(IPC.UPDATE_INSTALL, (event) => {
+    if (!isFromMainWindow(event)) return { started: false }
+    return quitAndInstall()
+  })
 }
 
 function getAppIconPath() {
@@ -465,6 +487,12 @@ if (!gotSingleInstanceLock) {
     })
     registerIpcHandlers()
     createMainWindow()
+    initUpdater({
+      getSettings,
+      onState: (state) => {
+        sendToMainWindow(IPC.UPDATE_STATE, state)
+      }
+    })
 
     // macOS keeps apps running after closing all windows; recreate on dock click.
     app.on('activate', () => {
@@ -475,6 +503,7 @@ if (!gotSingleInstanceLock) {
   })
 
   app.on('will-quit', () => {
+    disposeUpdater()
     aiService?.cancelAll()
     aiService = null
     downloadManager?.detach()

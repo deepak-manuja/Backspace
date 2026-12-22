@@ -31,4 +31,7 @@ nsis:
   artifactName: Backspace-Setup-${version}.exe
 portable:
   artifactName: Backspace-Portable-${version}.exe
-publish: null
+publish:
+  provider: github
+  owner: deepak-manuja
+  repo: Backspace

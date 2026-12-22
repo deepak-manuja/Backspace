@@ -8,7 +8,15 @@ const DEFAULT_SETTINGS = {
   theme: 'system',
   palette: DEFAULT_PALETTE,
   accent: DEFAULT_ACCENT,
-  askBeforeDownload: false
+  askBeforeDownload: false,
+  autoCheckUpdates: true
+}
+
+const DEFAULT_UPDATE_STATE = {
+  status: 'idle',
+  version: '',
+  percent: 0,
+  message: ''
 }
 
 const DEFAULT_NEWTAB = {
@@ -59,6 +67,10 @@ export const useBrowserStore = create((set) => ({
   // Settings slice
   settings: DEFAULT_SETTINGS,
   setSettings: (settings) => set({ settings }),
+
+  // Auto-update slice
+  updateState: DEFAULT_UPDATE_STATE,
+  setUpdateState: (updateState) => set({ updateState }),
 
   // New tab slice
   newTab: DEFAULT_NEWTAB,

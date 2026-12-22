@@ -18,6 +18,7 @@ export default function MainMenu() {
   const activeTab = useBrowserStore(selectActiveTab)
   const showBookmarksBar = useBrowserStore((state) => state.showBookmarksBar)
   const toggleBookmarksBar = useBrowserStore((state) => state.toggleBookmarksBar)
+  const updateState = useBrowserStore((state) => state.updateState)
 
   const canZoom = activeTab?.hasView ?? false
   const zoomPercent = activeTab?.zoomPercent ?? 100
@@ -77,7 +78,7 @@ export default function MainMenu() {
         aria-expanded={isOpen}
         title="Menu"
         className={[
-          'flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-md text-ink-secondary transition-colors hover:bg-hover hover:text-ink active:bg-press',
+          'relative flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-md text-ink-secondary transition-colors hover:bg-hover hover:text-ink active:bg-press',
           isOpen ? 'bg-hover text-ink' : ''
         ].join(' ')}
       >
@@ -86,6 +87,12 @@ export default function MainMenu() {
           <circle cx="10" cy="10" r="1.3" />
           <circle cx="10" cy="15.25" r="1.3" />
         </svg>
+        {updateState.status === 'ready' ? (
+          <span
+            aria-hidden="true"
+            className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-accent"
+          />
+        ) : null}
       </button>
 
       {isOpen ? (
@@ -248,6 +255,39 @@ export default function MainMenu() {
               </button>
 
               <div className="my-1 border-t border-line" />
+
+              {updateState.status === 'ready' ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    window.api.updateInstall()
+                    closeMenu()
+                  }}
+                  className="flex w-full items-center justify-between rounded-md bg-accent-soft px-2.5 py-1.5 text-left text-[12.5px] font-medium text-accent transition-opacity hover:opacity-90"
+                >
+                  <span>Update ready, restart to install</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  role="menuitem"
+                  disabled={updateState.status === 'checking' || updateState.status === 'downloading'}
+                  onClick={() => {
+                    window.api.updateCheck()
+                    closeMenu()
+                  }}
+                  className={`${menuItemClass} disabled:cursor-default disabled:opacity-60`}
+                >
+                  <span>
+                    {updateState.status === 'checking'
+                      ? 'Checking for updates…'
+                      : updateState.status === 'downloading'
+                        ? `Downloading update (${updateState.percent}%)`
+                        : 'Check for updates'}
+                  </span>
+                </button>
+              )}
 
               <button type="button" role="menuitem" onClick={() => setShowAbout(true)} className={menuItemClass}>
                 <span>About {BRAND.name}</span>

@@ -109,5 +109,15 @@ contextBridge.exposeInMainWorld('api', {
     const listener = (_event, state) => callback(state)
     ipcRenderer.on(IPC.NEWTAB_CHANGED, listener)
     return () => ipcRenderer.removeListener(IPC.NEWTAB_CHANGED, listener)
+  },
+
+  // Auto-update
+  updateGetState: () => ipcRenderer.invoke(IPC.UPDATE_GET_STATE),
+  updateCheck: () => ipcRenderer.invoke(IPC.UPDATE_CHECK),
+  updateInstall: () => ipcRenderer.invoke(IPC.UPDATE_INSTALL),
+  onUpdateState: (callback) => {
+    const listener = (_event, state) => callback(state)
+    ipcRenderer.on(IPC.UPDATE_STATE, listener)
+    return () => ipcRenderer.removeListener(IPC.UPDATE_STATE, listener)
   }
 })

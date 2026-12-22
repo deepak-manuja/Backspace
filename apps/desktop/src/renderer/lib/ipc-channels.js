@@ -51,5 +51,10 @@ export const IPC = {
 
   NEWTAB_GET: 'newtab:get',
   NEWTAB_SET: 'newtab:set',
-  NEWTAB_CHANGED: 'newtab:changed'
+  NEWTAB_CHANGED: 'newtab:changed',
+
+  UPDATE_GET_STATE: 'update:get-state',
+  UPDATE_CHECK: 'update:check',
+  UPDATE_INSTALL: 'update:install',
+  UPDATE_STATE: 'update:state'
 }

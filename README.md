@@ -170,6 +170,25 @@ To replace the app icon, overwrite `apps/desktop/build/icon.ico` with a multi-si
 
 ---
 
+## Releasing a new version
+
+1. Bump the `"version"` field in `apps/desktop/package.json` (for example, `0.1.0` → `0.2.0`).
+2. Build the Windows release artifacts from `apps/desktop`:
+
+   ```powershell
+   npm run build:win
+   ```
+
+3. Create a new GitHub Release with the tag `vX.Y.Z` (matching `package.json`, e.g. `v0.2.0`).
+4. Upload these three files from `apps/desktop/dist/` to the release:
+   - `Backspace-Setup-X.Y.Z.exe`
+   - `Backspace-Setup-X.Y.Z.exe.blockmap`
+   - `latest.yml`
+
+> Do **not** upload `Backspace-Portable-X.Y.Z.exe` for auto-updates — `electron-updater` only uses the Setup installer, its `.blockmap`, and `latest.yml`.
+
+---
+
 ## License
 
 MIT — Designed and built by [Deepak Manuja](https://github.com/deepak-manuja).
