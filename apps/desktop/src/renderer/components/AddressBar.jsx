@@ -236,7 +236,7 @@ export default function AddressBar() {
 
   return (
     <form onSubmit={handleSubmit} className="relative min-w-0 flex-1">
-      <div className="flex h-[32px] w-full items-center gap-2 rounded-[10px] border border-transparent bg-field px-3 transition-all hover:border-line-strong focus-within:border-accent focus-within:bg-elevated focus-within:shadow-[0_0_0_3px_var(--accent-ring)]">
+      <div className="flex h-[32px] w-full items-center gap-2 rounded-[10px] border border-transparent bg-field px-3 transition-[border-color,box-shadow] hover:border-line-strong focus-within:border-accent focus-within:bg-elevated focus-within:shadow-[0_0_0_3px_var(--accent-ring)]">
         <AddressBadge url={url} isFocused={isFocused} />
         <input
           ref={inputRef}

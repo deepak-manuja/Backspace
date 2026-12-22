@@ -291,16 +291,16 @@ export default function NewTabPage() {
       </div>
 
       {/* Scrollable atmospheric center */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-8">
-        <div className="mx-auto flex min-h-full w-full max-w-[660px] flex-col justify-center pb-6">
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+        <div className="mx-auto flex min-h-full w-full max-w-[660px] flex-col justify-center pb-3">
           {/* Clock & Greeting */}
-          <div className="mb-8 text-center">
+          <div className="mb-5 text-center">
             {newTab.showClock ? (
               <>
-                <div className="font-display text-[64px] font-semibold leading-none tracking-[-0.045em] text-ink tabular-nums sm:text-[76px]">
+                <div className="font-display text-[56px] font-semibold leading-none tracking-[-0.045em] text-ink tabular-nums sm:text-[64px]">
                   {timeString}
                 </div>
-                <div className="mt-2 text-xs font-medium tracking-[0.06em] text-ink-muted uppercase">
+                <div className="mt-1.5 text-[11px] font-medium tracking-[0.08em] text-ink-muted uppercase">
                   {dateString}
                 </div>
               </>
@@ -310,7 +310,7 @@ export default function NewTabPage() {
               className={[
                 'font-display tracking-tight',
                 newTab.showClock
-                  ? 'mt-3 text-[19px] font-medium text-ink-secondary'
+                  ? 'mt-2 text-[17px] font-medium text-ink-secondary'
                   : 'text-3xl font-semibold text-ink'
               ].join(' ')}
             >
@@ -318,7 +318,7 @@ export default function NewTabPage() {
             </h1>
 
             {newTab.showFocus ? (
-              <div className="mt-3 flex justify-center">
+              <div className="mt-2 flex justify-center">
                 {isEditingFocus ? (
                   <form onSubmit={handleSaveFocus} className="w-full max-w-sm">
                     <input
@@ -352,8 +352,8 @@ export default function NewTabPage() {
           </div>
 
           {/* Signature frosted search bar */}
-          <form onSubmit={handleSearch} className="mb-8">
-            <div className="glass-panel flex h-[50px] items-center gap-3 rounded-2xl px-4 transition-all focus-within:ring-2 focus-within:ring-[var(--accent-ring)]">
+          <form onSubmit={handleSearch} className="mb-5">
+            <div className="glass-panel flex h-[46px] items-center gap-3 rounded-2xl px-4 transition-[box-shadow] focus-within:ring-2 focus-within:ring-[var(--accent-ring)]">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-[17px] w-[17px] shrink-0 text-accent">
                 <circle cx="9.25" cy="9.25" r="5.5" />
                 <path strokeLinecap="round" d="m13.5 13.5 3 3" />
@@ -381,8 +381,8 @@ export default function NewTabPage() {
 
           {/* Stylish hover-lift Quick Links */}
           {newTab.showQuickLinks ? (
-            <section className="mb-6">
-              <div className="mb-2.5 flex items-center justify-between px-1">
+            <section className="mb-4">
+              <div className="mb-2 flex items-center justify-between px-1">
                 <h2 className="text-[11.5px] font-semibold tracking-wide text-ink-secondary">
                   Quick links
                 </h2>
@@ -449,9 +449,9 @@ export default function NewTabPage() {
                         }
                       }}
                       title={link.url}
-                      className="glass-panel flex w-full flex-col items-center gap-2 rounded-2xl px-2 py-3.5 text-center transition-all duration-150 hover:-translate-y-0.5 hover:bg-elevated"
+                      className="glass-panel flex w-full flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition-transform duration-150 hover:-translate-y-0.5 hover:bg-elevated"
                     >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface/80 transition-transform duration-150 group-hover:scale-105">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface/80 transition-transform duration-150 group-hover:scale-105">
                         <QuickLinkIcon key={link.url} url={link.url} title={link.title} />
                       </span>
                       <span className="w-full truncate text-[11.5px] font-medium text-ink">
@@ -476,8 +476,8 @@ export default function NewTabPage() {
 
           {/* Bookmarks as tiles */}
           {newTab.showBookmarks && bookmarks.length > 0 ? (
-            <section className="mb-6">
-              <div className="mb-2.5 flex items-center justify-between px-1">
+            <section className="mb-4">
+              <div className="mb-2 flex items-center justify-between px-1">
                 <h2 className="text-[11.5px] font-semibold tracking-wide text-ink-secondary">
                   Bookmarks
                 </h2>
@@ -501,9 +501,9 @@ export default function NewTabPage() {
                       }
                     }}
                     title={bookmark.url}
-                    className="glass-panel group flex w-full flex-col items-center gap-2 rounded-2xl px-2 py-3.5 text-center transition-all duration-150 hover:-translate-y-0.5 hover:bg-elevated"
+                    className="glass-panel group flex w-full flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition-transform duration-150 hover:-translate-y-0.5 hover:bg-elevated"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface/80 transition-transform duration-150 group-hover:scale-105">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface/80 transition-transform duration-150 group-hover:scale-105">
                       <QuickLinkIcon key={bookmark.url} url={bookmark.url} title={bookmark.title} />
                     </span>
                     <span className="w-full truncate text-[11.5px] font-medium text-ink">
@@ -527,8 +527,8 @@ export default function NewTabPage() {
                 </div>
               ) : null}
 
-              <div className="p-4">
-                <div className="mb-3 flex items-center justify-between">
+              <div className="p-3.5">
+                <div className="mb-2 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <h2 className="text-xs font-semibold text-ink">Daily tasks</h2>
                     {newTab.tasks.length > 0 ? (
@@ -549,9 +549,9 @@ export default function NewTabPage() {
                 </div>
 
                 {newTab.tasks.length > 0 ? (
-                  <ul className="mb-3 divide-y divide-line">
+                  <ul className="mb-2.5 divide-y divide-line">
                     {newTab.tasks.map((task) => (
-                      <li key={task.id} className="group flex items-center gap-2.5 py-2">
+                      <li key={task.id} className="group flex items-center gap-2.5 py-1.5">
                         <button
                           type="button"
                           onClick={() => handleToggleTask(task.id)}

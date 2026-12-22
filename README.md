@@ -1,225 +1,175 @@
-# Backspace Browser
+<div align="center">
+
+<img src="docs/screenshots/new-tab-dark.png" alt="Backspace Browser — Stone & Tangerine New Tab" width="100%" />
+
+<br />
+
+# Backspace
 
 **The browser that reads the page with you.**
 
-A calm, fast, privacy-first Windows desktop browser built with Electron, React, Tailwind CSS, SQLite, and streaming Groq AI.
+A calm, fast, privacy-first Windows browser with a built-in AI assistant, true private browsing, customizable themes, and a focused New Tab workspace.
+
+[![Version](https://img.shields.io/badge/version-0.1.0-ea580c?style=flat-square)](https://github.com/deepak-manuja/Backspace/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(x64)-181715?style=flat-square)](#download)
+[![License](https://img.shields.io/badge/license-MIT-57534e?style=flat-square)](#license)
+
+[Download for Windows](#download) · [What's New in v0.1.0](#release-notes--v010) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Privacy & Safety](#privacy--safety)
+
+</div>
 
 ---
 
-## Features
+## Why Backspace
 
-- **Tabbed Browsing:** Floating-pill tabs integrated into a seamless Windows title bar, favicon + loading spinner per tab, `target="_blank"` / `window.open()` routed into tabs, and clean `WebContentsView` disposal on close.
-- **Private / Incognito Tabs (`Ctrl+Shift+N`):** Isolated in-memory Electron session (no `persist:` prefix), zero history recorded, stealth obsidian UI, popups stay private, and storage/cache/auth cache are wiped automatically when the last private tab closes.
-- **Built-in AI Sidebar (`Ctrl+Shift+Y`):** One-click **Summarize this page** plus per-tab streaming chat powered by Groq (`openai/gpt-oss-120b` by default, configurable in one constant). Renders safe Markdown only.
-- **Local History & Bookmarks (SQLite):** Instant debounced History page (`Ctrl+H`) grouped by day with search, delete, and confirmed clear-all; toolbar bookmark star (`Ctrl+D`) and Bookmarks Bar with click, middle-click (new tab), and inline right-click delete.
-- **Downloads Manager (`Ctrl+J`):** Filename sanitization, automatic non-overwrite numbering (`file (1).ext`), optional Save As dialog, throttled progress updates, cancel, open (path-validated), show in folder, and remove.
-- **Smart Address Bar (`Ctrl+L`):** URL vs. search detection, live search-engine switching (DuckDuckGo / Google / Bing), security/internal page badges, and instant suggestions from bookmarks & history.
-- **Customizable Themes & New Tab Page:** Three curated palettes (**Stone**, **Catppuccin**, **Rosé Pine**), Light / Dark / System modes, eight accent colors, live clock & greeting, daily focus, daily tasks checklist, quick links with crisp brand icons & favicons, and saved bookmark tiles.
-- **Production Hardening:** Single-instance lock, persistent window bounds & maximized state, crash logging (`userData/logs/backspace.log`) with error dialog, DevTools & default menu disabled in production, and strict production Content-Security-Policy.
+Most browsers drown you in sidebars you never asked for, noisy popups, and cloud accounts just to keep your tabs organized. **Backspace** cuts the noise — giving you a warm, fast desktop browser where your history stays on your PC and an AI reading companion sits quietly until you press `Ctrl+Shift+Y`.
 
-### Keyboard Shortcuts
-
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl+T` / `Ctrl+W` | New tab / Close active tab |
-| `Ctrl+Shift+N` | New private (incognito) tab |
-| `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / Previous tab |
-| `Ctrl+1..8` / `Ctrl+9` | Jump to tab N / Last tab |
-| `Ctrl+L` | Focus and select address bar |
-| `Ctrl+R` / `F5` / `Ctrl+Shift+R` | Reload / Hard reload |
-| `Alt+Left` / `Alt+Right` | Back / Forward |
-| `Ctrl+D` | Bookmark active page |
-| `Ctrl+H` / `Ctrl+,` | Open History / Settings tab |
-| `Ctrl+J` | Toggle Downloads panel |
-| `Ctrl+Shift+H` | Open configured homepage |
-| `Ctrl+Shift+Y` | Toggle Backspace AI sidebar |
-| `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Zoom in / out / reset |
-| `F11` | Toggle fullscreen |
+- **Built-in AI Reading Companion (`Ctrl+Shift+Y`)** — Summarize any article into crisp key points or ask follow-up questions in a side-by-side chat. Every tab keeps its own conversation, and closing a tab clears it.
+- **True Private Browsing (`Ctrl+Shift+N`)** — Private tabs run in a completely separate memory-only space with a matte obsidian look. No history is saved, and cookies and site data are wiped the moment your last private tab closes.
+- **A New Tab Page Worth Opening** — Live clock, daily focus note, daily tasks checklist with progress tracking, real brand quick links, and your saved bookmark tiles — every section toggleable from **Customize**.
+- **Themes With Real Taste** — Switch instantly between **Stone**, **Catppuccin** (Latte & Mocha), and **Rosé Pine** (Dawn & Moon), paired with Light, Dark, or System mode and 8 accent colors.
+- **Fast Search & Clean Bookmarks** — Smart address bar suggestions from your bookmarks and history, DuckDuckGo / Google / Bing search switching, one-click star bookmarking (`Ctrl+D`), and a distraction-free History page (`Ctrl+H`).
+- **Simple, Safe Downloads (`Ctrl+J`)** — Never overwrites existing files, optional Save As prompt, live progress and speed tracking, cancel, open, and show in folder.
 
 ---
 
 ## Screenshots
 
-> Placeholders — add screenshots to `docs/screenshots/` after packaging.
+| **Backspace AI Sidebar** | **Rosé Pine Dawn (Light Mode)** |
+| :---: | :---: |
+| <img src="docs/screenshots/ai-sidebar.png" alt="Backspace AI summarizing an article side by side" width="100%" /> | <img src="docs/screenshots/new-tab-light.png" alt="Backspace New Tab in Rosé Pine Dawn light mode" width="100%" /> |
+| *Side-by-side summaries & per-tab Q&A with clean Markdown* | *Warm sunlit light theme with real quick-link logos & bookmarks* |
 
-- `docs/screenshots/new-tab.png` — New Tab page (Stone + Tangerine)
-- `docs/screenshots/ai-sidebar.png` — Backspace AI summarizing a web page
-- `docs/screenshots/private-tab.png` — Stealth Private / Incognito tab
-- `docs/screenshots/themes.png` — Catppuccin Mocha & Rosé Pine settings
+| **Private / Incognito Tab** | **Themes & Accent Picker** |
+| :---: | :---: |
+| <img src="docs/screenshots/private-tab.png" alt="Backspace stealth Private browsing tab" width="100%" /> | <img src="docs/screenshots/settings-themes.png" alt="Backspace Catppuccin Mocha settings appearance panel" width="100%" /> |
+| *Isolated in-memory browsing in stealth obsidian charcoal* | *Stone, Catppuccin, and Rosé Pine with 8 accent colors* |
 
 ---
 
 ## Download
 
-Prebuilt Windows installers are published on [GitHub Releases](https://github.com/deepak-manuja/Backspace/releases):
+**System requirements:** Windows 10 or Windows 11 (64-bit)
 
-- **Installer (NSIS):** `Backspace-Setup-0.1.0.exe` (custom install folder, Desktop & Start Menu shortcuts)
-- **Portable:** `Backspace-Portable-0.1.0.exe` (no installation required)
+Download the latest release from [GitHub Releases](https://github.com/deepak-manuja/Backspace/releases):
 
-*(Code signing and auto-update are not enabled yet, so Windows SmartScreen may prompt on first launch.)*
+| Build | File | Best For |
+| --- | --- | --- |
+| **Installer (Recommended)** | `Backspace-Setup-0.1.0.exe` | Standard install with custom folder selection, Desktop & Start Menu shortcuts |
+| **Portable** | `Backspace-Portable-0.1.0.exe` | Running directly with no installation required |
 
----
-
-## Tech Stack
-
-- **Desktop Runtime:** Electron 45 (`WebContentsView`, `safeStorage`, `nativeTheme`)
-- **Build & Packaging:** `electron-vite` 6, Vite 6, `electron-builder` 26
-- **UI:** React 18, Tailwind CSS v4 (class dark mode + CSS custom-property theme tokens), Zustand 5
-- **Database:** SQLite via `better-sqlite3` v13 (N-API prebuilds, unpacked from `app.asar`)
-- **AI Provider:** Groq Chat Completions API (OpenAI-compatible SSE streaming via native `fetch`)
+> **First-launch note:** Code signing is not enabled in v0.1.0, so Windows SmartScreen may show an *"Unknown publisher"* prompt. Click **More info → Run anyway** to launch.
 
 ---
 
-## Architecture
+## Setting Up Backspace AI
 
-```text
-+-----------------------------------------------------------------------+
-|                         ELECTRON MAIN PROCESS                         |
-|                                                                       |
-|  index.js (single-instance lock, window state, logger, IPC handlers)  |
-|    |-- TabManager (WebContentsViews, bounds sync, incognito session)  |
-|    |-- shortcuts.js (single CommandOrControl table via                |
-|    |                 before-input-event on chrome + every tab)        |
-|    |-- settings.js  (userData/settings.json, atomic write + validate) |
-|    |-- newtab-store.js (userData/newtab.json, atomic write)           |
-|    |-- downloads.js (will-download, sanitize, throttle ~4/s)          |
-|    |-- db/          (better-sqlite3: userData/backspace.db)           |
-|    |     |-- history.js   (parameterized UPSERT/search/delete/clear)  |
-|    |     +-- bookmarks.js (parameterized CRUD transactions)           |
-|    +-- ai/          (main-process ONLY)                               |
-|          |-- config.js (single GROQ_MODEL constant + limits + rules)  |
-|          |-- keys.js   (safeStorage encrypted groq-key.enc / env var) |
-|          |-- groq.js   (SSE fetch + AbortController, no tools)        |
-|          +-- service.js (prompt-injection delimiters + validation)    |
-+----------------------------------+------------------------------------+
-                                   |
-                       IPC (whitelisted channels)
-                                   |
-+----------------------------------v------------------------------------+
-|                      PRELOAD BRIDGE (sandboxed)                       |
-|  contextBridge.exposeInMainWorld('api', { ...explicit methods... })   |
-+----------------------------------+------------------------------------+
-                                   |
-+----------------------------------v------------------------------------+
-|                   RENDERER PROCESS (React + Vite)                     |
-|  Strict production CSP, no Node.js access, no direct DB/API access    |
-|                                                                       |
-|  Zustand Store (useBrowserStore)                                      |
-|    tabs | activeTabId | bookmarks | settings | newTab | downloads     |
-|    openOverlayIds | isAiSidebarOpen | chatsByTab                      |
-|                                                                       |
-|  UI & Hooks                                                           |
-|    TabStrip / Tab / Toolbar / AddressBar / BookmarkButton / MainMenu  |
-|    BookmarksBar / DownloadsPanel / AiSidebar / SafeMarkdown           |
-|    PageArea (useBounds -> ResizeObserver)                             |
-|      +-- Internal routes: NewTabPage | HistoryPage | SettingsPage     |
-|    Hooks: useBounds | useHistory | useSettings | useOverlayOpen |     |
-|           useStreamingChat                                            |
-+-----------------------------------------------------------------------+
-```
+Backspace AI uses your own free [Groq](https://console.groq.com) API key so your usage stays completely under your control.
 
-### Key Runtime Rules
-- **Main is the source of truth:** React never mutates tabs, bookmarks, settings, or downloads optimistically; main pushes authoritative snapshots over IPC.
-- **Native view layering:** Only the active tab's `WebContentsView` is attached. `useBounds` (`ResizeObserver`) keeps it aligned to `PageArea`, and `useOverlayOpen` hides it while dropdowns or popovers are open.
-- **Internal routes:** `backspace://newtab`, `backspace://history`, and `backspace://settings` detach the `WebContentsView` so React renders them cleanly inside `PageArea`.
+1. Create an API key in the Groq Console.
+2. Press `Ctrl+,` in Backspace to open **Settings**, then select **Backspace AI**.
+3. Paste your key and click **Save**. It is encrypted with Windows credential storage and never shown again or shared with websites.
+
+Once saved, open any web page and press `Ctrl+Shift+Y` (or click the sparkle icon in the toolbar) to summarize or ask questions.
 
 ---
 
-## Security Design
+## Release Notes — v0.1.0
 
-- **`contextIsolation: true` & `sandbox: true` & `nodeIntegration: false`** on both the chrome window and every tab's `WebContentsView`.
-- **Strict whitelisted IPC:** Preload exposes explicit `window.api.*` methods using shared constants from `ipc-channels.js`; raw `IpcRendererEvent` objects never leak into React.
-- **Validated IPC arguments:** Every handler verifies `event.sender === mainWindow.webContents`, validates types/IDs/bounds/URL schemes (`http:`/`https:` only), and rejects arbitrary filesystem paths on download open (`downloads:open` looks up completed records by numeric ID in main).
-- **Encrypted API key:** The Groq API key is encrypted with Electron `safeStorage` (`userData/groq-key.enc`, or `GROQ_API_KEY` env var in dev). The key never leaves the main process.
-- **AI prompt-injection defense:** Untrusted webpage text is extracted in main (active tab only, truncated to `12,000` chars), stripped of embedded `</page_content>` tags, and delimited inside `<page_content>...</page_content>` under a system prompt instructing the model to treat it strictly as passive data. The AI has **zero tools** (cannot navigate, click, read other tabs, or access files).
-- **Safe Markdown rendering:** `SafeMarkdown.jsx` builds React elements directly with zero `dangerouslySetInnerHTML`, treats raw HTML as escaped text, never auto-loads images, and opens validated `http(s)` links only on user click in a new tab.
-- **Production CSP:** Production builds inject a strict `<meta http-equiv="Content-Security-Policy">` allowing only `'self'` scripts and connections (no remote scripts).
-- **Parameterized SQL:** All SQLite queries use bound parameters (`?`) and escaped `LIKE` wildcards.
+**First public Windows release.**
 
----
+### Highlights
+- Integrated floating-pill tab bar with native Windows minimize, maximize, and close controls that automatically match your active theme and private mode.
+- Full tabbed browsing with popups/`target="_blank"` opened as tabs, live loading indicator, zoom controls, fullscreen (`F11`), and single-instance window focusing.
+- Persistent window size, position, and maximized state across launches (automatically recentered if a monitor is disconnected).
+- True in-memory Private / Incognito tabs (`Ctrl+Shift+N`) with automatic data wipe on close.
+- Local history (`Ctrl+H`) grouped by day with instant search, item delete, and confirmed clear-all.
+- Bookmarks star (`Ctrl+D`), toggleable Bookmarks Bar, middle-click to open in a new tab, and New Tab bookmark tiles.
+- Downloads manager (`Ctrl+J`) with non-overwrite naming, optional Save As prompt, speed/progress view, cancel, open, and show in folder.
+- Customizable New Tab page with clock, greeting, daily focus, daily tasks, quick links with brand icons & live favicons, and bookmark tiles.
+- Backspace AI sidebar (`Ctrl+Shift+Y`) with streaming summaries, per-tab chat, Stop & Clear controls, truncation notices, and friendly error messages.
+- Three full theme palettes (**Stone**, **Catppuccin**, **Rosé Pine**), Light / Dark / System mode, and 8 accent colors.
+- Production hardening: DevTools and default menu disabled in packaged builds, strict Content Security Policy, and crash error dialog with logs saved to `%APPDATA%\backspace\logs\backspace.log`.
 
-## Project Structure
-
-```text
-.
-├── README.md
-└── apps/desktop/
-    ├── build/
-    │   └── icon.ico                 # Multi-size Windows icon (16–256 px)
-    ├── electron-builder.yml         # NSIS + portable packaging config
-    ├── electron.vite.config.mjs     # Build config + external SQLite + prod CSP
-    ├── package.json
-    └── src/
-        ├── main/
-        │   ├── index.js             # Entry, single-instance lock, IPC, window
-        │   ├── tab-manager.js       # Tabs, WebContentsView, incognito, extraction
-        │   ├── shortcuts.js         # Unified CommandOrControl shortcuts table
-        │   ├── settings.js          # Atomic validated settings.json
-        │   ├── newtab-store.js      # Atomic validated newtab.json
-        │   ├── window-state.js      # Persistent bounds + off-screen guard
-        │   ├── logger.js            # userData/logs/backspace.log + crash dialog
-        │   ├── downloads.js         # will-download manager & safe file open
-        │   ├── db/                  # SQLite (index.js, history.js, bookmarks.js)
-        │   └── ai/                  # Groq streaming, safeStorage keys, prompts
-        ├── preload/
-        │   └── index.js             # Sandboxed contextBridge whitelist
-        └── renderer/
-            ├── index.html
-            ├── index.css            # Design tokens, palettes, accents, scrollbars
-            ├── main.jsx
-            ├── App.jsx
-            ├── components/          # Chrome, menus, NewTab, History, Settings, AI
-            ├── hooks/               # useBounds, useHistory, useSettings, etc.
-            ├── lib/                 # brand.js, url.js, themes.js, ipc-channels.js
-            └── store/               # useBrowserStore.js (Zustand slices)
-```
+### Known Limitations
+- **Windows only** for v0.1.0 (macOS and Linux builds are planned later).
+- **No code signing or auto-update yet** — new versions are installed manually from GitHub Releases.
+- **No cloud sync yet** — history, bookmarks, tasks, and settings live locally on your PC.
+- **AI requires a Groq API key** and reads text from the active `http://` or `https://` tab only (up to 12,000 characters per page).
 
 ---
 
-## Run from Source
+## Keyboard Shortcuts
 
-Requires **Node.js >= 20** (Windows 10/11 recommended for packaging).
-
-```powershell
-cd apps/desktop
-npm install
-npm run dev
-```
-
-To configure the AI sidebar during development, either save your key inside **Settings → Backspace AI** or set the environment variable before launching:
-
-```powershell
-$env:GROQ_API_KEY="gsk_your_key_here"
-npm run dev
-```
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+T` | New tab |
+| `Ctrl+Shift+N` | New private tab |
+| `Ctrl+W` | Close active tab |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / Previous tab |
+| `Ctrl+1` – `Ctrl+8` / `Ctrl+9` | Switch to tab N / Last tab |
+| `Ctrl+L` | Focus and select address bar |
+| `Ctrl+R` / `F5` | Reload page |
+| `Ctrl+Shift+R` | Hard reload (bypass cache) |
+| `Alt+Left` / `Alt+Right` | Back / Forward |
+| `Ctrl+D` | Bookmark or unbookmark current page |
+| `Ctrl+H` | Open History |
+| `Ctrl+J` | Toggle Downloads panel |
+| `Ctrl+,` | Open Settings |
+| `Ctrl+Shift+H` | Go to Homepage |
+| `Ctrl+Shift+Y` | Toggle Backspace AI sidebar |
+| `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Zoom in / out / reset |
+| `F11` | Toggle full screen |
 
 ---
 
-## Build the Installer
+## Privacy & Safety
 
-From `apps/desktop`:
-
-```powershell
-npm run build:win
-```
-
-Output lands in `apps/desktop/dist/` (gitignored):
-- `apps/desktop/dist/Backspace-Setup-0.1.0.exe` — NSIS installer
-- `apps/desktop/dist/Backspace-Portable-0.1.0.exe` — standalone portable executable
-- `apps/desktop/dist/win-unpacked/` — unpacked application directory
-
-To replace the app/installer icon, overwrite `apps/desktop/build/icon.ico` with a multi-size `.ico` (16–256 px) and re-run `npm run build:win`.
+- **Your data stays on your device.** History, bookmarks, tasks, and settings are stored locally — there is no Backspace account, no telemetry, and no tracking.
+- **Private tabs leave no trace.** Browsing in a private tab never writes to your history, and closing the last private tab clears its cookies, storage, and cache.
+- **Encrypted API key.** Your Groq key is encrypted using OS credential protection and is never exposed to websites or the browser UI.
+- **Protected AI reading.** Backspace AI can only read text from your currently open tab and return text answers. It cannot click buttons, navigate, open other tabs, or access your files, and webpage text is isolated so hidden text on a site cannot hijack the assistant.
+- **Safe downloads & links.** Downloads never silently overwrite existing files, only verified completed downloads can be launched from the Downloads panel, and links inside AI responses only open when you click them.
 
 ---
 
 ## Roadmap
 
-- Android companion app
-- Encrypted self-hostable sync server (bookmarks, settings, history)
-- Browser extensions support
+- **Android app** — calm mobile browsing with the same clean aesthetic
+- **Optional encrypted sync** — keep bookmarks, settings, and history in sync across devices
+- **Extensions support** — extend Backspace with community add-ons
+- **Code signing & auto-updates** — seamless silent updates without SmartScreen prompts
+
+---
+
+<details>
+<summary><strong>For developers: build from source</strong></summary>
+
+Requires **Node.js 20+**.
+
+```powershell
+git clone https://github.com/deepak-manuja/Backspace.git
+cd Backspace\apps\desktop
+npm install
+npm run dev
+```
+
+To build the Windows installer and portable `.exe`:
+
+```powershell
+npm run build:win
+```
+
+Outputs are generated in `apps/desktop/dist/`:
+- `Backspace-Setup-0.1.0.exe` (NSIS installer)
+- `Backspace-Portable-0.1.0.exe` (portable executable)
+
+To replace the app icon, overwrite `apps/desktop/build/icon.ico` with a multi-size `.ico` (16–256 px) and re-run `npm run build:win`.
+
+</details>
 
 ---
 
 ## License
 
-MIT — Copyright (c) 2026 [Deepak Manuja](https://github.com/deepak-manuja)
+MIT — Designed and built by [Deepak Manuja](https://github.com/deepak-manuja).
