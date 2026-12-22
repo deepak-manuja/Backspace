@@ -6,7 +6,7 @@
 
 # Backspace
 
-**The browser that reads the page with you.**
+**The browser to cut out the noise.**
 
 A calm, fast, privacy-first Windows browser with a built-in AI assistant, true private browsing, customizable themes, and a focused New Tab workspace.
 
